@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Letsflow",
+  "version": "1.4.5",
+  "description": "双击查词、划选句子翻译与截图翻译",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "word.js"
+      ],
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://api.deepseek.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Letsflow",
+    "default_popup": "settings.html"
+  },
+  "commands": {
+    "capture-translate": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S"
+      },
+      "description": "框选图片或视频中的文字并解释"
+    }
+  }
+}
