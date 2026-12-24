@@ -7,3 +7,9 @@ const drag=document.querySelector('#drag');chrome.storage.local.get({dragEnabled
 chrome.commands.getAll().then(commands=>{const command=commands.find(c=>c.name==='capture-translate');document.querySelector('#shortcut').textContent=command?.shortcut||'未设置快捷键';}).catch(()=>document.querySelector('#shortcut').textContent='查看快捷键');
 document.querySelector('#shortcuts').onclick=e=>{e.preventDefault();chrome.tabs.create({url:'chrome://extensions/shortcuts'});};
 
+
+const targetLanguage=document.querySelector('#targetLanguage');
+chrome.storage.local.get({targetLanguage:'zh'}).then(v=>{targetLanguage.value=['zh','en'].includes(v.targetLanguage)?v.targetLanguage:'zh';});
+targetLanguage.onchange=async()=>{try{await chrome.storage.local.set({targetLanguage:targetLanguage.value});status.textContent='目标语言已保存';}catch{status.textContent='保存失败，请重试';}};
+
+document.querySelector('#version').textContent='v'+chrome.runtime.getManifest().version;
